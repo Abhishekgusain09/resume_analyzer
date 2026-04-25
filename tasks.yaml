@@ -1,0 +1,27 @@
+profile_resume_task:
+  description: >
+    Analyze the following resume text: {resume_text}. 
+    Extract the candidate's primary job title, technical stack, 
+    key achievements, and total years of experience.
+  expected_output: >
+    A structured professional profile of the candidate.
+  agent: resume_profiler
+
+match_job_task:
+  description: >
+    Using the profile generated, compare the candidate's skills 
+    against this job description: {job_description}. 
+    Specifically look for missing mandatory skills and highlight 
+    areas where the candidate exceeds expectations.
+  expected_output: >
+    A gap analysis report identifying matches and mismatches.
+  agent: job_matcher
+
+summary_report_task:
+  description: >
+    Synthesize the profile and match analysis into a final 
+    hiring recommendation. Provide a match percentage and 
+    suggest 5 technical interview questions based on the gaps found.
+  expected_output: >
+    A comprehensive final report formatted in Markdown.
+  agent: job_matcher
